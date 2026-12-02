@@ -9,7 +9,9 @@
 - `docs/培训课件.md` / `docs/培训课件.pptx`：共 18 页（区间 15–20）。
 - `docs/考核题与答案.md` / `docs/考核题与答案.docx`：10 道考核题，每题有答案。
 - `docs/assets/screenshots/`：9 张真实生成的 PNG mock 截图。
-- `docs/checks/`：机读证据 `ac-states.log`、截图字节数日志、各脚本原始日志。
+- `docs/checks/`：机读证据 `ac-states.log`、截图字节数日志、各脚本原始日志、反向对照日志。
+- `tools/check_docs.py`：统计功能数 / 每功能截图数 / 清单条数 / 课件页数 / 题数 / 报错种类，并写出机读证据。
+- `tools/reverse_control.py`：反向对照，故意破坏素材验证校验会变红。
 
 ## 环境与依赖
 
@@ -36,13 +38,21 @@ python tools/check_docs.py
 
 预期输出：逐项打印 AC 实测值，末尾 `RESULT: PASS`；同时写出 `docs/checks/check_docs.json` 与 `docs/checks/ac-states.log`；退出码 0。
 
+## 反向对照（证明校验会变红）
+
+```
+python tools/reverse_control.py
+```
+
+预期输出：4 项故意破坏各自落到预期降级值（2 张截图 / 9 条清单 / 14 页课件 / 4 种报错），全部被判不合格，末尾 `REVERSE_CONTROL: PASS`；退出码 0。
+
 ## 运行测试
 
 ```
 python -m pytest -q
 ```
 
-预期输出：全部用例通过（含正向校验与反向对照：故意少一条 Checklist 时校验应失败）；退出码 0。
+预期输出：13 个用例全部通过（含正向断言与反向对照断言）；退出码 0。
 
 ## 机器可读证据
 

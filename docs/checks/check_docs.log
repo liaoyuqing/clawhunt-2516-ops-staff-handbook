@@ -13,5 +13,9 @@ AC3 考核题数: expected=10 measured=10
 AC3 每题有答案: expected=10 measured=10
 AC4 常见报错5种全部覆盖: expected=5/5 measured=5/5
 AC4 常见报错表数据行数: expected=5 measured=5
+AC1 反向:删1张截图→功能一截图数: expected=2 measured=2
+AC2 反向:删第10条→清单条数: expected=9 measured=9
+AC3 反向:删4页→课件页数: expected=14 measured=14
+AC4 反向:删1种报错→覆盖数: expected=4/5 measured=4/5
 RESULT: PASS
 CHECK_EXIT=0

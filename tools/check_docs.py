@@ -113,6 +113,31 @@ def docx_image_count(name):
     return len(Document(str(p)).inline_shapes)
 
 
+def reverse_measure():
+    """故意破坏素材，返回破坏后的实测值；用于证明校验会变红。"""
+    md = read(DOCS / '主管审批检查清单.md')
+    lines = [l for l in md.splitlines() if not l.strip().startswith('| 10 |')]
+    ck = analyze_checklist('\n'.join(lines))
+
+    man = read(DOCS / '操作手册.md')
+    broken = man.replace('![图2-1 活动方案生成与编辑](assets/screenshots/01_fangan_editor.png)', '', 1)
+    m1 = analyze_manual(broken)
+
+    course = read(DOCS / '培训课件.md')
+    for k in (18, 17, 16, 15):
+        course = course.replace('## 第 %d 页' % k, '## 备用页 %d' % k)
+    co = analyze_course(course)
+
+    broken2 = man.replace('INJECTION_SUSPECTED', '未知异常')
+    m2 = analyze_manual(broken2)
+    return {
+        'checklist': ck['count'],
+        'shots_func1': m1['shots_per_func'][0],
+        'course': co['pages'],
+        'errors': len(m2['found_errors']),
+    }
+
+
 def build_states():
     man = analyze_manual()
     ck = analyze_checklist()
@@ -150,6 +175,13 @@ def build_states():
     # AC4
     rows.append(('AC4', '常见报错5种全部覆盖', '5/5', f"{len(man['found_errors'])}/5", 'docs/操作手册.md'))
     rows.append(('AC4', '常见报错表数据行数', '5', str(man['error_count']), 'docs/操作手册.md'))
+
+    # 反向对照：故意破坏后必须落到预期的降级值
+    rv = reverse_measure()
+    rows.append(('AC1', '反向:删1张截图→功能一截图数', '2', str(rv['shots_func1']), 'docs/checks/reverse_control.log'))
+    rows.append(('AC2', '反向:删第10条→清单条数', '9', str(rv['checklist']), 'docs/checks/reverse_control.log'))
+    rows.append(('AC3', '反向:删4页→课件页数', '14', str(rv['course']), 'docs/checks/reverse_control.log'))
+    rows.append(('AC4', '反向:删1种报错→覆盖数', '4/5', f"{rv['errors']}/5", 'docs/checks/reverse_control.log'))
     return rows, man, ck, co, ex, sb
 
 

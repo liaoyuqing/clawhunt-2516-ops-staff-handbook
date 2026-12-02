@@ -14,3 +14,7 @@ AC3|考核题数|10|10|docs/考核题与答案.md
 AC3|每题有答案|10|10|docs/考核题与答案.md
 AC4|常见报错5种全部覆盖|5/5|5/5|docs/操作手册.md
 AC4|常见报错表数据行数|5|5|docs/操作手册.md
+AC1|反向:删1张截图→功能一截图数|2|2|docs/checks/reverse_control.log
+AC2|反向:删第10条→清单条数|9|9|docs/checks/reverse_control.log
+AC3|反向:删4页→课件页数|14|14|docs/checks/reverse_control.log
+AC4|反向:删1种报错→覆盖数|4/5|4/5|docs/checks/reverse_control.log
