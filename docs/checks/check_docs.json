@@ -1,0 +1,75 @@
+{
+  "manual": {
+    "feature_count": 3,
+    "shots_per_func": [
+      3,
+      3,
+      3
+    ],
+    "total_shots": 9,
+    "error_rows": [
+      "配额用尽",
+      "生成超时",
+      "Schema 不合格",
+      "FACT_MISMATCH",
+      "INJECTION_SUSPECTED"
+    ],
+    "error_count": 5,
+    "found_errors": [
+      "配额用尽",
+      "生成超时",
+      "Schema 不合格",
+      "FACT_MISMATCH",
+      "INJECTION_SUSPECTED"
+    ]
+  },
+  "checklist": {
+    "count": 10,
+    "checked_rows": 10
+  },
+  "course": {
+    "pages": 18
+  },
+  "exam": {
+    "questions": 10,
+    "answers": 10
+  },
+  "screenshots": [
+    [
+      "01_fangan_editor.png",
+      81289
+    ],
+    [
+      "02_fangan_review.png",
+      73910
+    ],
+    [
+      "03_fangan_detail.png",
+      66918
+    ],
+    [
+      "04_wenan_generate.png",
+      72355
+    ],
+    [
+      "05_wenan_variants.png",
+      70449
+    ],
+    [
+      "06_wenan_export.png",
+      67394
+    ],
+    [
+      "07_summary_input.png",
+      70790
+    ],
+    [
+      "08_summary_draft.png",
+      74109
+    ],
+    [
+      "09_summary_publish.png",
+      67011
+    ]
+  ]
+}

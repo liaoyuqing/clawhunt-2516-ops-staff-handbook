@@ -1,0 +1,17 @@
+﻿AC1 手册覆盖功能数: expected=3 measured=3
+AC1 活动方案截图张数: expected=3 measured=3
+AC1 渠道文案截图张数: expected=3 measured=3
+AC1 会后总结截图张数: expected=3 measured=3
+AC1 截图文件总数: expected=9 measured=9
+AC1 截图字节数全部大于0: expected=9/9 measured=9/9
+AC1 Word手册内嵌截图数: expected=9 measured=9
+AC2 审批检查清单条数: expected=10 measured=10
+AC2 每条含勾选框: expected=10 measured=10
+AC3 课件页数: expected=18(15-20内) measured=18(15-20内)
+AC3 PPTX实际页数: expected=18 measured=18
+AC3 考核题数: expected=10 measured=10
+AC3 每题有答案: expected=10 measured=10
+AC4 常见报错5种全部覆盖: expected=5/5 measured=5/5
+AC4 常见报错表数据行数: expected=5 measured=5
+RESULT: PASS
+CHECK_EXIT=0
